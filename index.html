@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#a78bfa">
+<title>Developer Kingdom</title>
+<style>
+:root{--p:#8b6cf6;--bg:#fbfaff;--ink:#29243b;--muted:#77728b;--line:#ebe6f7;--lav:#f4f0ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,Arial}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer;border:0}
+.wrap{max-width:1150px;margin:auto;padding:0 18px}
+header{position:sticky;top:0;background:#ffffffed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);z-index:5}
+nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:900;font-size:19px}
+.logo{display:inline-grid;place-items:center;background:var(--p);color:white;width:36px;height:36px;border-radius:12px;margin-right:7px}
+.gradient{color:var(--p)}
+.primary{background:var(--p);color:white;padding:11px 16px;border-radius:11px;font-weight:700}
+.ghost{background:var(--lav);color:var(--p);padding:10px 13px;border-radius:10px}
+.hero{text-align:center;padding:65px 15px 35px;background:radial-gradient(ellipse at top,#eee7ff,transparent 70%)}
+.hero h1{font-size:clamp(35px,6vw,65px);line-height:1.1;margin:17px 0}
+.hero p{color:var(--muted);max-width:650px;margin:0 auto 22px}
+.search{max-width:600px;margin:auto;display:flex;background:white;border:1px solid var(--line);padding:6px;border-radius:14px}
+.search input{flex:1;min-width:0;border:0;outline:0;padding:10px;background:transparent}
+.section{padding:28px 0}
+.heading{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.heading h2{margin:0}
+.muted,small{color:var(--muted)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.chip{background:white;border:1px solid var(--line);padding:8px 13px;border-radius:30px;color:var(--muted)}
+.chip.active{background:var(--lav);color:var(--p);border-color:#d7c8ff}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.tool{background:white;border:1px solid var(--line);border-radius:16px;padding:16px;text-align:left;min-height:130px;color:var(--ink)}
+.tool:hover{border-color:var(--p);transform:translateY(-2px)}
+.ico{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--lav);font-size:20px;margin-bottom:10px}
+.tool b,.tool small{display:block}
+.panel{background:white;border:1px solid var(--line);padding:20px;border-radius:17px;margin:15px 0;box-shadow:0 8px 25px #6b55a510}
+.field{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;margin:7px 0;outline:0}
+textarea.field{min-height:130px;resize:vertical}
+.field:focus{border-color:var(--p)}
+.out{background:#f8f6ff;border:1px solid var(--line);padding:13px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0;min-height:42px}
+.row{display:flex;gap:9px;flex-wrap:wrap}
+.row>*{flex:1}
+.hidden{display:none!important}
+.admin-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}
+.admin-tabs button{background:white;border:1px solid var(--line);padding:9px 12px;border-radius:9px}
+.admin-tabs button.active{background:var(--lav);color:var(--p)}
+.item{display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--line);padding:10px;border-radius:10px;margin:8px 0}
+.item button{background:var(--lav);color:var(--p);padding:7px 10px;border-radius:8px}
+.item .del{background:#fff0f2;color:#b33f5c}
+.stat{background:var(--lav);padding:15px;border-radius:12px}
+.stat strong{font-size:25px;display:block}
+footer{text-align:center;padding:30px;color:var(--muted);border-top:1px solid var(--line);margin-top:30px}
+iframe{width:100%;height:280px;border:1px solid var(--line);border-radius:12px;background:white}
+@media(max-width:800px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:570px){.grid{grid-template-columns:repeat(2,1fr)}.hero{padding-top:42px}.brand{font-size:15px}.tool{padding:12px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+<div class="brand"><span class="logo">⌘</span> DEVELOPER <span class="gradient">KINGDOM</span></div>
+<div class="row" style="flex:0">
+<button class="ghost" onclick="goHome()">Home</button>
+<button class="primary" onclick="showLogin()">Admin Panel ↗</button>
+</div>
+</nav></div></header>
+
+<main id="home">
+<section class="hero">
+<span class="chip active">✦ YOUR EVERYDAY DIGITAL WORKSPACE</span>
+<h1 id="headline">Build smarter.<br><span class="gradient">Create without limits.</span></h1>
+<p id="description">Developer Kingdom — your all-in-one collection of developer, design, text and web utilities.</p>
+<div class="search"><input id="search" placeholder="Search tools... e.g. JSON, color, text" oninput="renderTools()"><button class="primary" onclick="document.getElementById('tools').scrollIntoView()">Search</button></div>
+</section>
+<section class="section wrap" id="tools">
+<div class="heading"><div><h2>Explore the toolbox</h2><small>Useful tools in one place</small></div><small id="count"></small></div>
+<div class="chips" id="categories"></div>
+<div class="grid" id="toolGrid"></div>
+</section>
+<section class="section wrap">
+<div id="announcement" class="panel hidden"></div>
+<div id="pages" class="grid"></div>
+</section>
+<section class="section wrap" id="playground">
+<h2>⚡ Live Code Playground</h2>
+<p class="muted">Write HTML and preview it instantly.</p>
+<div class="panel">
+<textarea id="code" class="field" style="min-height:180px"><h1>Hello Developer Kingdom!</h1>
+<p>Start building something amazing.</p>
+<style>body{font-family:Arial;padding:20px;color:#7658df}</style></textarea>
+<button class="primary" onclick="previewCode()">Run Code ▶</button>
+<iframe id="preview" sandbox="allow-scripts"></iframe>
+</div>
+</section>
+</main>
+
+<section class="wrap hidden" id="toolScreen">
+<div class="panel">
+<div class="heading"><div><small id="toolCat"></small><h2 id="toolName">Tool</h2></div><button class="ghost" onclick="goHome()">← Back</button></div>
+<p class="muted" id="toolDesc"></p>
+<div id="toolBody"></div>
+</div>
+</section>
+
+<section class="wrap hidden" id="loginScreen">
+<div class="panel" style="max-width:430px;margin:55px auto">
+<h2>🔐 Admin Login</h2>
+<p class="muted">Enter your administrator password.</p>
+<input class="field" id="password" type="password" placeholder="Admin password">
+<button class="primary" onclick="login()">Login</button>
+<p id="loginMsg" class="muted"></p>
+<button class="ghost" onclick="goHome()">Back to website</button>
+</div>
+</section>
+
+<section class="wrap hidden" id="adminScreen">
+<div class="heading"><div><h2>⚙️ Admin Dashboard</h2><small>Manage your website</small></div><button class="ghost" onclick="logout()">Logout</button></div>
+<div class="admin-tabs">
+<button class="active" onclick="tab('overview',this)">Overview</button>
+<button onclick="tab('website',this)">Website Settings</button>
+<button onclick="tab('tools',this)">Tool Manager</button>
+<button onclick="tab('pages',this)">Pages</button>
+<button onclick="tab('backup',this)">Backup</button>
+</div>
+<div id="overview" class="adminTab panel">
+<h3>Dashboard Overview</h3>
+<div class="grid">
+<div class="stat"><strong id="statTools">0</strong>Tools</div>
+<div class="stat"><strong id="statPages">0</strong>Pages</div>
+<div class="stat"><strong id="statVisits">0</strong>Tool launches</div>
+</div>
+<p class="muted">Changes are saved in this browser using local storage.</p>
+</div>
+<div id="website" class="adminTab panel hidden">
+<h3>Website Settings</h3>
+<label>Website name</label><input class="field" id="setName">
+<label>Headline</label><input class="field" id="setHeadline">
+<label>Description</label><textarea class="field" id="setDescription"></textarea>
+<label>Announcement</label><input class="field" id="setAnnouncement">
+<label>Primary color</label><input class="field" id="setColor" type="color">
+<button class="primary" onclick="saveSettings()">Save Website Settings</button>
+</div>
+<div id="tools" class="adminTab panel hidden">
+<h3>➕ Add or Edit a Tool</h3>
+<input type="hidden" id="editId">
+<input class="field" id="newName" placeholder="Tool name">
+<div class="row"><input class="field" id="newCategory" placeholder="Category"><input class="field" id="newIcon" placeholder="Icon e.g. 🧩"></div>
+<input class="field" id="newDescription" placeholder="Short description">
+<textarea class="field" id="newTemplate" placeholder="Tool template. Use {input} where user text should appear. Example: Your text: {input}"></textarea>
+<button class="primary" onclick="saveTool()">Save Tool</button>
+<button class="ghost" onclick="clearToolForm()">Clear</button>
+<h3>Manage Tools</h3><div id="toolAdminList"></div>
+</div>
+<div id="pages" class="adminTab panel hidden">
+<h3>➕ Create a Website Page</h3>
+<input class="field" id="pageTitle" placeholder="Page title">
+<textarea class="field" id="pageContent" placeholder="Page content"></textarea>
+<button class="primary" onclick="addPage()">Publish Page</button>
+<h3>Manage Pages</h3><div id="pageAdminList"></div>
+</div>
+<div id="backup" class="adminTab panel hidden">
+<h3>Backup & Restore</h3>
+<p class="muted">Export your website settings and custom content as a JSON file.</p>
+<button class="primary" onclick="exportData()">Export Backup</button>
+<input class="field" type="file" accept=".json" onchange="importData(event)">
+<p id="backupMsg" class="muted"></p>
+</div>
+</section>
+
+<footer>© <span id="year"></span> Developer Kingdom · Built for creators and developers</footer>
+
+<script>
+const ADMIN_PASSWORD="DK@Kingdom#8274";
+const $=id=>document.getElementById(id);
+const builtin=[
+["json","{}","JSON Formatter","Developer","Format and beautify JSON"],
+["jsonmin","📦","JSON Minifier","Developer","Minify JSON data"],
+["base64","🔐","Base64 Encoder","Encoding","Encode text to Base64"],
+["base64d","🔓","Base64 Decoder","Encoding","Decode Base64 text"],
+["url","🔗","URL Encoder","Encoding","Encode URLs and text"],
+["urld","🌐","URL Decoder","Encoding","Decode encoded URLs"],
+["html","🌍","HTML Entity Encoder","Developer","Encode HTML special characters"],
+["htmld","🧩","HTML Entity Decoder","Developer","Decode HTML entities"],
+["upper","🔠","Uppercase Converter","Text","Convert text to uppercase"],
+["lower","🔡","Lowercase Converter","Text","Convert text to lowercase"],
+["title","📝","Title Case Converter","Text","Capitalize each word"],
+["reverse","🔄","Text Reverser","Text","Reverse text"],
+["word","📊","Word Counter","Text","Count words and characters"],
+["remove","🧹","Remove Extra Spaces","Text","Clean extra spaces"],
+["slug","🔗","Slug Generator","Text","Create URL-friendly slugs"],
+["duplicate","📑","Duplicate Line Remover","Text","Remove repeated lines"],
+["sort","↕️","Line Sorter","Text","Sort lines alphabetically"],
+["password","🔑","Password Generator","Utility","Generate a random password"],
+["uuid","🆔","UUID Generator","Developer","Generate a random UUID"],
+["timestamp","⏱️","Unix Timestamp","Developer","Get current Unix timestamp"],
+["color","🎨","Color Converter","Design","Convert HEX to RGB"],
+["gradient","🌈","CSS Gradient Generator","Design","Create a CSS gradient"],
+["shadow","🪄","CSS Shadow Generator","Design","Generate a CSS box shadow"],
+["border","▣","CSS Border Radius","Design","Create rounded corner CSS"],
+["pxrem","📐","PX to REM Converter","Design","Convert pixels to rem"],
+["percent","％","Percentage Calculator","Calculator","Calculate a percentage"],
+["bmi","⚖️","BMI Calculator","Calculator","Calculate BMI using height and weight"],
+["tip","💵","Tip Calculator","Calculator","Calculate a tip amount"],
+["discount","🏷️","Discount Calculator","Calculator","Calculate discounted price"],
+["qrcode","▦","QR Text Helper","Utility","Prepare text for a QR code"],
+["lorem","📄","Lorem Ipsum Generator","Text","Generate placeholder text"],
+["binary","💻","Text to Binary","Encoding","Convert text to binary"],
+["binaryd","🔢","Binary to Text","Encoding","Convert binary to text"],
+["morse","📡","Text to Morse","Encoding","Convert text to Morse code"],
+["hex","🔣","Text to Hex","Encoding","Convert text to hexadecimal"],
+["htmlpreview","🖥️","HTML Preview","Developer","Preview HTML code"],
+["cssmin","🎯","CSS Minifier","Developer","Remove CSS whitespace"],
+["jsmin","⚡","JS Whitespace Cleaner","Developer","Basic JavaScript whitespace cleaner"],
+["calc","🧮","Quick Calculator","Calculator","Calculate basic arithmetic"]
+].map(x=>({id:x[0],icon:x[1],name:x[2],cat:x[3],desc:x[4],kind:"builtin"}));
+
+let data=JSON.parse(localStorage.getItem("dkData")||"null")||{
+settings:{name:"DEVELOPER KINGDOM",headline:"Build smarter. Create without limits.",description:"Developer Kingdom — your all-in-one collection of developer, design, text and web utilities.",announcement:"",color:"#8b6cf6"},
+customTools:[],disabled:[],pages:[]
+};
+let activeCategory="All",current=null;
+function save(){localStorage.setItem("dkData",JSON.stringify(data))}
+function allTools(){return builtin.filter(t=>!data.disabled.includes(t.id)).concat(data.customTools)}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderCategories(){
+let cats=["All",...new Set(allTools().map(t=>t.cat))];
+$("categories").innerHTML=cats.map(c=>`<button class="chip ${activeCategory===c?"active":""}" onclick="setCategory('${esc(c)}')">${esc(c)}</button>`).join("");
+}
+function setCategory(c){activeCategory=c;renderCategories();renderTools()}
+function renderTools(){
+let q=$("search").value.toLowerCase();
+let list=allTools().filter(t=>(activeCategory==="All"||t.cat===activeCategory)&&(t.name+" "+t.desc+" "+t.cat).toLowerCase().includes(q));
+$("count").textContent=list.length+" tools";
+$("toolGrid").innerHTML=list.map(t=>`<button class="tool" onclick="openTool('${t.id}')"><span class="ico">${esc(t.icon)}</span><b>${esc(t.name)}</b><small>${esc(t.desc)}</small></button>`).join("")||"<p>No tools found.</p>";
+}
+function goHome(){
+["home","toolScreen","loginScreen","adminScreen"].forEach(id=>$(id).classList.add("hidden"));
+$("home").classList.remove("hidden");window.scrollTo(0,0);
+}
+function showLogin(){goHome();$("home").classList.add("hidden");$("loginScreen").classList.remove("hidden")}
+function login(){
+if($("password").value===ADMIN_PASSWORD){
+$("loginScreen").classList.add("hidden");$("adminScreen").classList.remove("hidden");
+refreshAdmin();window.scrollTo(0,0);
+}else $("loginMsg").textContent="Incorrect password.";
+}
+function logout(){goHome();$("password").value=""}
+function openTool(id){
+let t=allTools().find(x=>x.id===id);if(!t)return;
+current=t; $("home").classList.add("hidden");$("toolScreen").classList.remove("hidden");
+$("toolName").textContent=t.name;$("toolDesc").textContent=t.desc;$("toolCat").textContent=t.cat;
+$("toolBody").innerHTML=toolMarkup(t);
+localStorage.setItem("dkVisits",String(+(localStorage.getItem("dkVisits")||0)+1));
+refreshAdmin();window.scrollTo(0,0);
+}
+function toolMarkup(t){
+if(t.kind==="custom")return `<textarea class="field" id="inputText" placeholder="Enter your text"></textarea><button class="primary" onclick="runCustom()">Run Tool</button><div class="out" id="result">Your result appears here.</div><button class="ghost" onclick="copyResult()">Copy result</button>`;
+let id=t.id;
+if(["json","jsonmin","base64","base64d","url","urld","html","htmld","upper","lower","title","reverse","word","remove","slug","duplicate","sort","lorem","binary","binaryd","morse","hex","cssmin","jsmin"].includes(id))
+return `<textarea class="field" id="inputText" placeholder="Enter or paste your text here"></textarea><div class="row"><button class="primary" onclick="runTool()">Convert / Run</button><button class="ghost" onclick="clearInput()">Clear</button></div><div class="out" id="result">Your result appears here.</div><button class="ghost" onclick="copyResult()">Copy result</button>`;
+if(id==="password")return `<input class="field" id="length" type="number" min="6" max="64" value="16"><button class="primary" onclick="makePassword()">Generate Password</button><div class="out" id="result"></div><button class="ghost" onclick="copyResult()">Copy</button>`;
+if(id==="uuid")return `<button class="primary" onclick="$('result').textContent=crypto.randomUUID()">Generate UUID</button><div class="out" id="result"></div><button class="ghost" onclick="copyResult()">Copy</button>`;
+if(id==="timestamp")return `<button class="primary" onclick="$('result').textContent=Math.floor(Date.now()/1000)">Get Timestamp</button><div class="out" id="result"></div>`;
+if(id==="color")return `<input class="field" id="hexColor" type="color" value="#8b6cf6"><button class="primary" onclick="colorConvert()">Convert</button><div class="out" id="result"></div>`;
+if(id==="gradient")return `<div class="row"><input class="field" id="c1" type="color" value="#8b6cf6"><input class="field" id="c2" type="color" value="#f4f0ff"></div><button class="primary" onclick="gradientMake()">Generate CSS</button><div class="out" id="result"></div>`;
+if(id==="shadow")return `<input class="field" id="shadowColor" type="color" value="#777777"><button class="primary" onclick="$('result').textContent='box-shadow: 0 8px 25px '+$('shadowColor').value+'55;'">Generate</button><div class="out" id="result"></div>`;
+if(id==="border")return `<input class="field" id="radius" type="range" min="0" max="100" value="18"><button class="primary" onclick="$('result').textContent='border-radius: '+$('radius').value+'px;'">Generate CSS</button><div class="out" id="result"></div>`;
+if(id==="pxrem")return `<input class="field" id="px" type="number" placeholder="Pixels"><button class="primary" onclick="$('result').textContent=(+$('px').value/16)+'rem'">Convert</button><div class="out" id="result"></div>`;
+if(id==="percent")return `<input class="field" id="num1" type="number" placeholder="Number"><input class="field" id="num2" type="number" placeholder="Percentage"><button class="primary" onclick="$('result').textContent=(+$('num1').value*+$('num2').value/100)">Calculate</button><div class="out" id="result"></div>`;
+if(id==="bmi")return `<input class="field" id="weight" type="number" placeholder="Weight (kg)"><input class="field" id="height" type="number" placeholder="Height (cm)"><button class="primary" onclick="let h=+$('height').value/100;$('result').textContent=h>0?(+$('weight').value/(h*h)).toFixed(1):'Enter valid height'">Calculate BMI</button><div class="out" id="result"></div>`;
+if(id==="tip")return `<input class="field" id="bill" type="number" placeholder="Bill amount"><input class="field" id="tipRate" type="number" placeholder="Tip %"><button class="primary" onclick="$('result').textContent='Tip: '+(+$('bill').value*+$('tipRate').value/100).toFixed(2)+' | Total: '+(+$('bill').value*(1+ +$('tipRate').value/100)).toFixed(2)">Calculate</button><div class="out" id="result"></div>`;
+if(id==="discount")return `<input class="field" id="price" type="number" placeholder="Original price"><input class="field" id="discountRate" type="number" placeholder="Discount %"><button class="primary" onclick="$('result').textContent='Final price: '+(+$('price').value*(1-+$('discountRate').value/100)).toFixed(2)">Calculate</button><div class="out" id="result"></div>`;
+if(id==="qrcode")return `<textarea class="field" id="inputText" placeholder="Enter text or URL"></textarea><button class="primary" onclick="$('result').textContent='QR content ready: '+$('inputText').value">Prepare QR Content</button><div class="out" id="result"></div>`;
+if(id==="htmlpreview")return `<textarea class="field" id="inputText" placeholder="Enter HTML code"></textarea><button class="primary" onclick="$('result').textContent='HTML preview is available in the Live Code Playground below.'">Prepare Preview</button><div class="out" id="result"></div>`;
+if(id==="calc")return `<input class="field" id="expression" placeholder="Example: (25+5)*2"><button class="primary" onclick="calculate()">Calculate</button><div class="out" id="result"></div>`;
+return `<p>Tool ready.</p>`;
+}
+function runTool(){
+let v=$("inputText").value,id=current.id,r="";
+try{
+switch(id){
+case"json":r=JSON.stringify(JSON.parse(v),null,2);break;
+case"jsonmin":r=JSON.stringify(JSON.parse(v));break;
+case"base64":r=btoa(unescape(encodeURIComponent(v)));break;
+case"base64d":r=decodeURIComponent(escape(atob(v)));break;
+case"url":r=encodeURIComponent(v);break;
+case"urld":r=decodeURIComponent(v);break;
+case"html":r=v.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");break;
+case"htmld":{let d=document.createElement("textarea");d.innerHTML=v;r=d.value;break}
+case"upper":r=v.toUpperCase();break;
+case"lower":r=v.toLowerCase();break;
+case"title":r=v.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());break;
+case"reverse":r=[...v].reverse().join("");break;
+case"word":r="Words: "+(v.trim()?v.trim().split(/\s+/).length:0)+"\nCharacters: "+v.length+"\nCharacters (no spaces): "+v.replace(/\s/g,"").length;break;
+case"remove":r=v.replace(/\s+/g," ").trim();break;
+case"slug":r=v.toLowerCase().trim().replace(/[^\w\s-]/g,"").replace(/\s+/g,"-");break;
+case"duplicate":r=[...new Set(v.split("\n"))].join("\n");break;
+case"sort":r=v.split("\n").sort((a,b)=>a.localeCompare(b)).join("\n");break;
+case"lorem":r=("Lorem ipsum dolor sit amet, consectetur adipiscing elit. ").repeat(10);break;
+case"binary":r=[...v].map(c=>c.charCodeAt(0).toString(2).padStart(8,"0")).join(" ");break;
+case"binaryd":r=v.trim().split(/\s+/).map(b=>String.fromCharCode(parseInt(b,2))).join("");break;
+case"morse":{let m={A:".-",B:"-...",C:"-.-.",D:"-..",E:".",F:"..-.",G:"--.",H:"....",I:"..",J:".---",K:"-.-",L:".-..",M:"--",N:"-.",O:"---",P:".--.",Q:"--.-",R:".-.",S:"...",T:"-",U:"..-",V:"...-",W:".--",X:"-..-",Y:"-.--",Z:"--.."," ":"/"};r=v.toUpperCase().split("").map(c=>m[c]||"?").join(" ");break}
+case"hex":r=[...v].map(c=>c.charCodeAt(0).toString(16).padStart(2,"0")).join(" ");break;
+case"cssmin":r=v.replace(/\/\*[\s\S]*?\*\//g,"").replace(/\s+/g," ").replace(/\s*([{}:;,])\s*/g,"$1").trim();break;
+case"jsmin":r=v.replace(/\s+/g," ").trim();break;
+}
+}catch(e){r="Error: "+e.message}
+$("result").textContent=r;
+}
+function clearInput(){$("inputText").value="";$("result").textContent=""}
+function copyResult(){navigator.clipboard?.writeText($("result").textContent).then(()=>alert("Copied!")).catch(()=>alert("Select and copy the result."))}
+function makePassword(){let n=Math.max(6,Math.min(64,+$("length").value||16)),s="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%";let a=new Uint32Array(n);crypto.getRandomValues(a);$("result").textContent=[...a].map(x=>s[x%s.length]).join("")}
+function colorConvert(){let h=$("hexColor").value;let n=parseInt(h.slice(1),16);$("result").textContent=`HEX: ${h}\nRGB: rgb(${n>>16}, ${(n>>8)&255}, ${n&255})`}
+function gradientMake(){$("result").textContent=`background: linear-gradient(135deg, ${$("c1").value}, ${$("c2").value});`}
+function calculate(){let v=$("expression").value;if(!/^[0-9+\-*/().%\s]+$/.test(v))return $("result").textContent="Invalid expression";try{$("result").textContent=Function('"use strict";return ('+v+')')()}catch(e){$("result").textContent="Invalid calculation"}}
+function runCustom(){let t=data.customTools.find(x=>x.id===current.id);$("result").textContent=(t.template||"").replaceAll("{input}",$("inputText").value)}
+function previewCode(){$("preview").srcdoc=$("code").value}
+function applySettings(){
+document.querySelector(".brand").innerHTML='<span class="logo">⌘</span> '+esc(data.settings.name);
+$("headline").textContent=data.settings.headline;
+$("description").textContent=data.settings.description;
+document.documentElement.style.setProperty("--p",data.settings.color);
+$("announcement").textContent=data.settings.announcement;
+$("announcement").classList.toggle("hidden",!data.settings.announcement);
+$("pages").innerHTML=data.pages.map(p=>`<article class="panel"><h3>${esc(p.title)}</h3><p>${esc(p.content).replace(/\n/g,"<br>")}</p></article>`).join("");
+}
+function saveSettings(){
+data.settings={name:$("setName").value.trim()||"DEVELOPER KINGDOM",headline:$("setHeadline").value,description:$("setDescription").value,announcement:$("setAnnouncement").value,color:$("setColor").value};
+save();applySettings();alert("Website settings saved in this browser.");
+}
+function tab(id,btn){document.querySelectorAll(".adminTab").forEach(x=>x.classList.add("hidden"));$(id).classList.remove("hidden");document.querySelectorAll(".admin-tabs button").forEach(x=>x.classList.remove("active"));btn.classList.add("active");if(id==="website"){ $("setName").value=data.settings.name;$("setHeadline").value=data.settings.headline;$("setDescription").value=data.settings.description;$("setAnnouncement").value=data.settings.announcement;$("setColor").value=data.settings.color}if(id==="tools")renderAdminTools();if(id==="pages")renderAdminPages()}
+function clearToolForm(){["editId","newName","newCategory","newIcon","newDescription","newTemplate"].forEach(id=>$(id).value="")}
+function saveTool(){
+let id=$("editId").value||"custom_"+Date.now(),t={id,name:$("newName").value.trim(),cat:$("newCategory").value.trim()||"Custom",icon:$("newIcon").value.trim()||"🧩",desc:$("newDescription").value.trim(),template:$("newTemplate").value,kind:"custom"};
+if(!t.name)return alert("Enter a tool name.");
+let i=data.customTools.findIndex(x=>x.id===id);if(i>=0)data.customTools[i]=t;else data.customTools.push(t);
+save();clearToolForm();renderAdminTools();renderCategories();renderTools();alert("Tool saved.");
+}
+function renderAdminTools(){
+$("toolAdminList").innerHTML=allTools().map(t=>`<div class="item"><div><b>${esc(t.icon)} ${esc(t.name)}</b><small>${esc(t.cat)} · ${t.kind==="custom"?"Custom":"Built-in"}</small></div><div>${t.kind==="custom"?`<button onclick="editTool('${t.id}')">Edit</button> <button class="del" onclick="deleteTool('${t.id}')">Delete</button>`:`<button onclick="toggleTool('${t.id}')">Disable</button>`}</div></div>`).join("");
+}
+function editTool(id){let t=data.customTools.find(x=>x.id===id);if(!t)return;$("editId").value=t.id;$("newName").value=t.name;$("newCategory").value=t.cat;$("newIcon").value=t.icon;$("newDescription").value=t.desc;$("newTemplate").value=t.template}
+function deleteTool(id){if(!confirm("Delete this tool?"))return;data.customTools=data.customTools.filter(t=>t.id!==id);save();renderAdminTools();renderTools()}
+function toggleTool(id){data.disabled.push(id);save();renderAdminTools();renderCategories();renderTools()}
+function addPage(){let title=$("pageTitle").value.trim(),content=$("pageContent").value.trim();if(!title||!content)return alert("Enter page title and content.");data.pages.push({id:"p"+Date.now(),title,content});save();$("pageTitle").value="";$("pageContent").value="";renderAdminPages();applySettings();refreshAdmin()}
+function renderAdminPages(){$("pageAdminList").innerHTML=data.pages.map(p=>`<div class="item"><b>${esc(p.title)}</b><button class="del" onclick="deletePage('${p.id}')">Delete</button></div>`).join("")||"<p>No pages yet.</p>"}
+function deletePage(id){data.pages=data.pages.filter(p=>p.id!==id);save();renderAdminPages();applySettings();refreshAdmin()}
+function refreshAdmin(){$("statTools").textContent=allTools().length;$("statPages").textContent=data.pages.length;$("statVisits").textContent=localStorage.getItem("dkVisits")||"0"}
+function exportData(){let a=document.createElement("a"),blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});a.href=URL.createObjectURL(blob);a.download="developer-kingdom-backup.json";a.click();URL.revokeObjectURL(a.href);$("backupMsg").textContent="Backup exported."}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!d.settings||!Array.isArray(d.customTools)||!Array.isArray(d.pages))throw Error();data=d;save();applySettings();renderCategories();renderTools();refreshAdmin();$("backupMsg").textContent="Backup restored."}catch{$("backupMsg").textContent="Invalid backup file."}};r.readAsText(f)}
+$("year").textContent=new Date().getFullYear();
+applySettings();renderCategories();renderTools();
+</script>
+</body>
+</html>
